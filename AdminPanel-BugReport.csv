@@ -1,0 +1,78 @@
+Module,Bug ID,Bug Title,Description,Steps to Reproduce,Expected Result,Actual Result,Severity,Priority,QA Status,DEV Status,Attachment,Reported By,Final Status
+Sign In,AD_SI_01,403 error shown when logging into Admin Panel with user credentials,"When a user tries to log in to the Admin Panel using regular user credentials, a 403 error appears with the message “User does not have the right roles.” However, this error is shown on a separate page instead of being handled properly on the login page.","1. Go to the Admin Panel login page.
+2. Enter regular user credentials.
+3. Click the Login button.
+4. Observe the result.","The user should remain on the login page and see a proper error message, such as “You do not have permission to access the admin panel.”",A separate 403 error page appears with the message “User does not have the right roles.”,Critical,High,Re-test,Fixed ,https://drive.google.com/file/d/1CjDqZvgWvS5EzzIJAN-4p-gUWM3xVyLz/view?usp=drive_link,Lamiya QA,Done
+,AD_SI_02,419 “Page Expired” error shown after admin session timeout,"In the Admin Panel, when the login session expires, the system shows a “Page Expired” message instead of redirecting the user to the login page.","1. Login to Admin Panel.
+2. Keep the session inactive until it expires.
+3. Try to perform any action or refresh the page.
+4. Observe the result.",User should be redirected to the login page after session timeout.,System shows a “Page Expired” message.,Major,High,Re-test,Fixed ,https://prnt.sc/MB-zWU2mRpye,Lamiya QA,Done
+Ads management,AD_AM_01,Sub-category dropdown shows all items instead of category-wise filtered list,"In the post edit form, when selecting a category, the sub-category dropdown does not filter based on the selected category. Instead, it shows all sub-categories from every category, which is incorrect and confusing.","1. Go to Admin Panel.
+2. Navigate to Ads Management → Edit any post.
+3. Select a category.
+4. Click on the sub-category dropdown.
+5. Observe the list.",Only sub-categories related to the selected category should be displayed.,All sub-categories from all categories are shown instead of filtered results.,Major,High,Re-test,Fixed ,https://drive.google.com/file/d/18EsotBQBogG_S1pEiHhL9ZCGefcmV2sn/view?usp=drive_link,Lamiya QA,Done
+,AD_AM_02,Internal server error when changing post status,"In Ads Management, when admin changes a post status to Reject, Sold, or Cancel, sometimes the system shows an Internal Server Error.","1. Go to Admin Panel.
+2. Navigate to Ads Management.
+3. Open any post.
+4. Change the post status to Reject, Sold, or Cancel.
+5. Observe the result.",Post status should update successfully without any error.,Sometimes the system shows an Internal Server Error: “Attempt to read property email on null.”,Major,High,Re-test,Fixed ,https://drive.google.com/file/d/18_oLDgv91neXbAM4_s8G5D9UIbFUyMsz/view?usp=drive_link,Lamiya QA,Done
+User management,AD_UM-01,Internal server error when updating user profile from Admin Panel,"In the Admin Panel, when admin tries to update a user’s profile information, the system shows an Internal Server Error due to SMTP authentication failure.","1. Go to Admin Panel.
+2. Navigate to Users section.
+3. click edit user profile.
+4. Change the user profile information.
+5. Click Update/Save.",User profile information should be updated successfully without any server error.,System shows an Internal Server Error with SMTP authentication failed message.,Critical,High,Re-test,Fixed ,https://drive.google.com/file/d/1dDQP5jnMiRs_SBySzJt1qLTRbJD4B07k/view?usp=drive_link,Lamiya QA,Done
+Account ,AD_AC_01,Search functionality not working in Account section ,"In the Admin Panel, the search field in the Account section is not functioning. When users try to search for any account-related data, no results are shown or the search does not respond.","1. Go to Admin Panel.
+2. Navigate to the Account section.
+3. Use the search bar to search for any user/account.
+4. Observe the result.",Search should return relevant account results based on the input.,Search is not working and does not return any results.,Major,High,Re-test,Fixed ,,Lamiya QA,Done
+Marketing Management,AD_MM-01,504 Gateway Time-out when sending announcement to all users,"In Marketing Management, when admin tries to send an announcement to all users at once, the system shows a 504 Gateway Time-out error.","1. Go to Admin Panel.
+2. Navigate to Marketing Management.
+3. Click Announcement.
+4. Select all users.
+5. Send the announcement.
+6. Observe the error.",Announcement should be sent to all selected users successfully.,System shows “504 Gateway Time-out” error.,Critical,High,Re-test,Fixed ,,Lamiya QA,Done
+,AD_MM-02,Announcements are not sorted in descending order,"In the Announcement section, the data in the database table is not displayed in descending order. This makes it difficult to view the latest announcements first.","1. Go to Admin Panel.
+2. Navigate to Marketing Management → Announcement.
+3. Observe the announcement list.",All announcements should be displayed in descending order (latest first).,Announcements are not shown in descending order.,Major,High,Re-test,Fixed ,https://drive.google.com/file/d/1WHRZBHCHi_jH6LBDZsqH33rKtNETeh2Q/view?usp=drive_link,Lamiya QA,Done
+Admin,AD_AD-01,All list table is not properly organized,"The List table in the admin panel is not well-structured or properly organized. The data appears misaligned or difficult to read, which affects usability and makes it harder for admins to review pending products efficiently.","1. Go to the Admin Panel.
+2. Navigate to the Pending Product List section.
+3. Observe the table layout and data alignment.","The table should be well-organized with proper alignment, spacing, and clearly structured columns for easy readability.","The table is not properly organized. Data alignment, spacing, or structure is inconsistent, making it difficult to understand and manage.",Minor,High,Re-test,Fixed ,https://drive.google.com/file/d/1YboQkw4XKXLT6OsZja3YNm-3dpfmV51f/view?usp=drive_link,Lamiya QA,Done
+,AD_AD-02,Admin profile and password management not available,"In the Admin Panel, the admin profile section is missing. As a result, the admin cannot view personal profile information or change the account password.","1. Go to Admin Panel.
+2. Check for profile/account settings.
+3. Try to access profile details or password change option.",Admin should be able to access profile information and have the option to change the password.,"No profile section is available, and admin cannot view his profile details or change the password.",Critical,High,Re-test,Fixed ,,Lamiya QA,Done
+Promotional,AD_PR-01,Error appears when deleting image from Web Banners & App Banner Both,"In Both Banners, when admin tries to delete any banner image, the system shows a database foreign key constraint error.","1. Go to Admin Panel.
+2. Navigate to Promotional → Web & App Banners.
+3. Click delete on any banner image.
+4. Observe the error.",Banner image should be deleted successfully.,System shows a foreign key constraint error and the image is not deleted.,Critical,High,Re-test,Fixed ,https://prnt.sc/zpi3e6Ya5vFx,Lamiya QA,Done
+Boost plan,AD_BP-01,Boost plan accepts negative payable and discount amount,"When admin creates a Boost Plan, the system allows negative integer in Payable Amount and Discount Amount fields. After clicking Submit, the boost plan is created successfully without showing any validation error","1. Go to Admin Panel.
+2. Navigate to Boost Plan.
+3. Click Create Boost Plan.
+4. Enter negative values in Payable Amount and Discount Amount.
+5. Click Submit.",System should show validation error and prevent creating a boost plan with negative amounts.,"Boost plan is created successfully with negative integer, and no error message is shown.",Major,High,Re-test,Fixed ,https://drive.google.com/file/d/1pS6j0Nkc40D7rW-P1sCLam7iDn260L7b/view?usp=drive_link,Lamiya QA,Done
+,AD_BP-02,Boost Plan table should be sorted in descending order,"In the Admin Panel, the Boost Plan table is not displayed in descending order. Latest boost plans should appear first for better management and usability.","1. Go to Admin Panel.
+2. Navigate to Boost Plan section.
+3. Observe the table order.",Boost Plan table should display data in descending order (latest first).,Boost Plan table is not sorted in descending order.,Major,High,Re-test,Fixed ,https://prnt.sc/-5fgiYeamY5H,Lamiya QA,Done
+User Profile,AD_UP-01,Password visibility icon missing in Admin Profile and Edit User Profile pages,"In both the Admin Profile page and the User Management → Edit User Profile page, the password fields do not have a visibility toggle icon. Users/admin cannot show or hide passwords while typing.","1. Go to Admin Profile page.
+2. Open password/change password section.
+3. Go to User Management → Edit User Profile.
+4.Observe the password fields.",Password fields should include a show/hide visibility icon.,Password visibility icon is missing from both sections.,Minor,High,Re-test,Fixed ,"https://prnt.sc/TBwJ7lGjALtk
+
+
+https://prnt.sc/WqdBVIPcj3Ot",Lamiya QA,Done
+Forum post,AD_FP-01,Forum post content shows HTML tags and reaction count show 0,"In the Admin Panel Forum Post section, post content is showing HTML tags instead of formatted text. Also, the reaction count is not displaying or counting properly.","1. Go to Admin Panel.
+2. Navigate to Forum Post section.
+3. Open or view any forum post.
+4. Check the content and reaction count.","Post content should display as normal formatted text, and reaction count should show correctly.","HTML tags are visible in content, and reaction count is not working properly.",Major,High,Re-test,Fixed ,https://prnt.sc/PtYq7UC7ywTt,Lamiya QA,Done
+,AD_FP-02,Search functionality not working in Forum Post ,"In the Admin Panel, the search option in the Forum post section is not working. When admin searches for any post, the result does not filter or show relevant data.","1. Go to Admin Panel.
+2. Navigate to Forum post section.
+3. Enter any keyword in the search field.
+4. Observe the result.""",Search should show relevant Forum post based on the entered keyword,Search does not work and results are not filtered.,Major,High,Re-test,Fixed ,,Lamiya QA,Done
+Forum Reels,AD_FR-01,Reaction and view count show 0 in Forum Reels,"In Forum Reels, the reaction count and view count are showing 0, even when users react to or view the reels.","1. Go to Forum Reels section.
+2. Open or view any reel.
+3.  React to the reel.
+4. Check reaction and view count in admin panel",Reaction and view count should update and display correctly.,Reaction and view count always show 0.,Major,High,Re-test,Fixed ,https://prnt.sc/AAjvm6L3xWFO,Lamiya QA,Done
+,AD_FR-02,Search functionality not working in Forum Reels,"In the Admin Panel, the search option in the Forum Reels section is not working. When admin searches for any reel, the result does not filter or show relevant data.","1. Go to Admin Panel.
+2. Navigate to Forum Reels section.
+3. Enter any keyword in the search field.
+4. Observe the result.",Search should show relevant Forum Reels based on the entered keyword,Search does not work and results are not filtered.,Major,High,Re-test,Fixed ,,Lamiya QA,Done

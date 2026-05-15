@@ -1,0 +1,444 @@
+Module,Bug ID,Bug Title,Description,Steps to Reproduce,Expected Result,Actual Result,Severity,Priority,QA Status,DEV Status,Attachment,Reported By,Final Status
+Sign In,Web_SI-01,Incorrect default color in login input fields,"The login input fields (Email/Phone and Password) have an improper default background color, which does not match the overall UI design and reduces readability/consistency.","1. Go to website 
+
+2. Click sign in
+
+3. Observe the Email/Phone and Password input fields","Input fields should have a clean and consistent default color (e.g., white or theme-aligned background) with proper contrast",Input fields show an inconsistent/default color that does not align with the design,Minor,High,Re-test,Fixed ,https://drive.google.com/file/d/1nwGKJ-6L7hr2rBDyNAS88AkA0T4vASNH/view?usp=drive_link,Lamiya QA,Done
+,Web_SI-02,Google login shows “Access blocked: Authorization Error”,"When attempting to log in using Google on the login page, an “Access blocked: Authorization Error” message is displayed. This prevents users from signing in via Google.","1. Click Sign in
+2. Click on the Google login button
+3. Observe the error message",User should be able to successfully log in using their Google account,“Access blocked: Authorization Error” message appears and login fails,Critical,High,Re-test,Fixed ,https://drive.google.com/file/d/1xEWvIi1FmZsP9B8_iT30c4FwN_IO8Yot/view?usp=drive_link,Lamiya QA,Done
+,Web_SI-03,Facebook login shows “Invalid App ID” error,"When attempting to log in using Facebook on the login page, an “Invalid App ID” error is displayed. This prevents users from signing in via Facebook.","1. Click Sign in
+2. Click on the Facebook login button
+3. Observe the error message",User should be able to successfully log in using their Facebook account,“Invalid App ID” error appears and login fails,Critical,High,Re-test,Fixed ,https://drive.google.com/file/d/1KCmZCUy9VtW6w3doZYHs6YkIXVSHlEIk/view?usp=drive_link,Lamiya QA,Done
+,Web_SI-04,Login Fails When Using Phone Number Without Country Code,"On the ReadyClassify login page, users are unable to log in when entering their phone number without the country code. The system rejects the credentials even though the phone number is valid.","1. Sign up with a phone number including the country code (e.g., BD +880XXXXXXXXXX).
+2. Attempt to log in using the same phone number without the country code.
+3. Enter the correct password.
+4. Click Sign In.
+5. Observe that: Login fails.",Users should be able to log in with their registered phone number,Login fails when phone number is entered without the country code.,Critical,High,Re-test,Fixed ,https://prnt.sc/OL_jZG5lKcH9,Lamiya QA,Done
+,Web_SI-05,Eye Icon Not Working in Password Field,"Description: In the login screen, the eye icon intended to toggle password visibility is unresponsive. Clicking the icon does not reveal or hide the password, leaving users unable to verify their input.
+","1. Open the login page.
+2. Enter a password in the Password field.
+3. Click the eye icon next to the field.
+4. Observe that: The password remains hidden.
+5. The icon does not toggle or respond.",Clicking the eye icon should Update the icon's state,Icon is non-functional.,Low,Medium,Re-test,Fixed ,https://prnt.sc/uY3nHWE1NkQs,Lamiya QA,Done
+,Web_SI-06,Login Field Placeholder Does Not Reflect Phone Number Option,"On the ReadyClassify login page, the placeholder text for the Email or Phone No. field is incomplete. It only displays “Enter Your Email” and does not mention phone number, even though the field accepts both email and phone credentials.","1. Navigate to the ReadyClassify login page.
+2. Observe the placeholder text in the Email or Phone No. field.
+3. Notice that: Placeholder shows only “Enter Your Email”.
+4. Phone number option is missing from the placeholder.","Placeholder should clearly indicate both options, e.g., “Enter your Email or Phone Number”.",Placeholder only mentions email.,Low,Medium,Re-test,Fixed ,https://prnt.sc/6czYoYQTAJwl,Lamiya QA,Done
+,Web_SI-07,Input Field Background Turns White When Browser Auto-Fills Saved Credentials,"On the ReadyClassify login page, if the browser has saved user credentials and auto-fills them into the login form, the input field background turns white. This creates a visual inconsistency compared to the default styling and may confuse users.","1. Save login credentials in the browser (email/phone and password).
+2. Navigate to the ReadyClassify Sign Up page.
+3. Select Saved credentials
+3. Navigate to the ReadyClassify login page.
+4. Observe that: Input field background changes to white.",White Background shouldn't be shown,Auto-filled credentials cause the input field background to turn white.,Low,Medium,Re-test,Fixed ,https://prnt.sc/2AzbEjtiYRNg,Lamiya QA,Done
+,Web_SI-08,Login Modal Closes Briefly on Invalid Credentials During Reloading,"When a user enters invalid credentials in the login modal, the modal closes for a moment and then reappears after a page reload. Only then does the validation message display. This breaks the expected workflow, as the error message should appear immediately without closing the modal.","1. Navigate to the ReadyClassify login page.
+2. Open the login modal.
+3. Enter invalid credentials (wrong email/phone or password).
+4. Click Sign In.
+5. Observe that: Modal closes briefly.",The login modal should remain open after invalid credentials are entered,Login Modal closes for  a moment,Minor,High,Re-test,Fixed ,https://prnt.sc/5g73_PkBqT1H,Lamiya QA,Done
+Sign UP,Web_SP-01,Invalid phone number accepted and shows incorrect “already taken” message,"On the sign-in page, the phone number field accepts invalid input. Instead of showing a validation error, it displays an incorrect message saying the number is “already taken”, which is misleading.","1. Open the sign-in page
+2. Enter an invalid phone number (e.g., saxscdcsd)
+3. Click Sign up
+4. Observe the error message",The system should validate the phone number format and show an appropriate error message like “Invalid phone number”,The system accepts the invalid input and shows “already taken” message instead,Critical,High,Re-test,Fixed ,https://drive.google.com/file/d/11VKe1RrYyddFFgVdRGWs0m9iRyV5OpqP/view?usp=drive_link,Lamiya QA,Done
+,Web_SP-02,Email Validation Missing,"In the Sign Up page, users are able to submit email addresses that do not meet standard formatting rules (e.g., missing domain suffix like .com). These invalid emails are accepted without triggering validation errors.","1. Go to the Sign Up page on the Website.
+2. Enter an Invalid email like ak@gmail (missing .com or other domain).
+3. Filling Up All Fields with correct information.
+4. Submit the form.
+5. Observe that: No validation error is shown.",Validation message should appear if format is incorrect.,Invalid email formats are accepted.,Minor,High,Re-test,Fixed ,https://prnt.sc/YgKt40_8_80e,Lamiya QA,Done
+,Web_SP-03,Phone Number field Validation Missing,"On the ReadyClassify sign-up form, the Phone Number field incorrectly accepts non-numeric text input. Instead of validating for proper phone number format, the field allows arbitrary text, leading to invalid data being stored.","1. Navigate to the ReadyClassify sign-up page.
+2. Enter text (letters or mixed characters) in the Phone Number field.
+3. Complete other required fields.
+3. Submit the form.
+4. Observe that: The system accepts the invalid input.
+5. No validation error is triggered.",The phone number field should only accept numeric digits (0-9).,The phone number field accepts text characters without any validation,Major,High,Re-test,Fixed ,https://prnt.sc/-NgEPNmrtOWI,Lamiya QA,Done
+,Web_SP-04,Phone Number Field Lacks Country Code-Specific Length Validation,"On the ReadyClassify sign-up form, the Phone Number field does not enforce length validation according to the selected country code. Users can enter unlimited digits, and the system accepts the input without triggering any validation error","1. Navigate to the ReadyClassify sign-up page.
+2. Select a country code (e.g., BD +880).
+3. Enter an excessively long phone number (more digits than valid format).
+4. Submit the form.
+5. Observe that: Registration is successful.
+6. No validation error is displayed.",The system should validate the phone number length based on the selected country code,Excessively long numbers are accepted without any error message.,Major,High,Re-test,Fixed ,https://prnt.sc/ry1ykM2VeUWY,Lamiya QA,Done
+,Web_SP-05,"""Name"" Field Validation Message is Unclear When Maximum Length Exceeded","During sign-up, if a user enters a long name in the Name field, the system correctly triggers a validation error. However, the error message displayed is not user-friendly and does not clearly explain the issue to the user.","1. Navigate to the ReadyClassify sign-up page.
+2. Enter a long name in the Name field (exceeding allowed length).
+3. Click the Sign Up button.
+4. Observe that: A validation message appears.
+5. The message is vague and not user-friendly.","Validation message should clearly explain
+Example: “Name must be less than 50 characters.”",User may not understand what needs to be fixed.,Low,Medium,Re-test,Fixed ,https://prnt.sc/2R5ZbQmu566H,Lamiya QA,Done
+,Web_SP-06,Missing Asterisk(*) on Required Fields in Sign Up Form,"On the Sign Up page, several fields (e.g., Name, Email, Password) are mandatory but lack the standard asterisk (*) symbol to indicate they are required. Although validation messages appear after submission.","1. Navigate to the Sign Up page on the Website.
+2. Attempt to submit the form without filling all fields.
+3. Observe that: Validation errors appear for required fields.
+4. No asterisk is present beside field labels to indicate they are required.","All required fields should:
+Display an asterisk (*) next to the label.",missing asterisk indicators in the required fields.,Minor,Low,Re-test,Fixed ,https://prnt.sc/ZVqBk38xScny,Lamiya QA,Done
+,Web_SP-07,Optional Phone Number Field Incorrectly Registers Default Country Code as User's Phone Number,"On the ReadyClassify sign-up form, if a user registers without providing a phone number (since it is optional), the system still assigns the default country code to the profile. This results in the country code being “booked” as if it were a valid phone number, which is incorrect. Consequently, users who skip the phone number field face issues with registration and future sign-ups.","1. Navigate to the ReadyClassify sign-up page.
+2. Leave the Phone Number field empty (optional).
+3. Complete other required fields and submit the form.
+4. Observe that: Registration completes successfully.
+5. Profile shows the default country code in the phone number field.
+6. The system treats this country code as a registered number.","If the phone number field is optional and left blank, the system should store a null or empty value","Default country code is displayed in the profile even when no number is provided.
+
+Country code is treated as a registered number.",Critical,High,Re-test,Fixed ,https://prnt.sc/QVn7pXv7LSvd,Lamiya QA,Done
+,Web_SP-08,Default Country Code Incorrectly Reserved When Signing Up Without Phone Number,"When a user signs up without providing a phone number, the system still stores the default country code in their profile. This causes the country code to be treated as a registered number. As a result, if another user also tries to sign up without a phone number, the system blocks registration, showing “The phone no has already been taken.”","1. User A signs up without entering a phone number.
+2. Profile is created with the default country code stored as if it were a valid number.
+3. User B attempts to sign up without a phone number.
+4. Observe that: Registration fails.
+5. Error message appears: “The phone no has already been taken.”","If the phone number field is left empty, no country code should be stored.","Default country code is stored even when no number is provided.
+
+Country code is treated as a registered number.",Critical,High,Re-test,Fixed ,https://prnt.sc/GSx8_sQzBJTR,Lamiya QA,Done
+,Web_SP-09,Password Validation Error Incorrectly Displayed on Login Page Instead of Sign-Up Page,"During sign-up, if a user attempts to register without entering a password, the system correctly triggers a validation error. However, the error message is incorrectly displayed on the login page instead of the sign-up page, causing confusion and misalignment in the workflow.","1. Navigate to the ReadyClassify sign-up page.
+2. Leave the Password field empty.
+3. Submit the form.
+4. Observe that: Validation error is triggered.
+5. Error message appears on the login page instead of the sign-up page.",Validation error should be displayed on the sign-up page where the issue occurs.,Error message is incorrectly shown on the login page.,Minor,High,Re-test,Fixed ,https://prnt.sc/zQyvPt0yhpwb,Lamiya QA,Done
+,Web_SP-10,Signup Blocked When Phone Number Starts with Zero (0),"During user signup, if the phone number entered begins with a leading zero (0), the system rejects the input and prevents account creation. This is caused by incorrect validation logic that enforces a minimum numeric value rather than properly handling phone number formats.","1. Navigate to the Signup page.
+2. Enter a valid name, email, and password.
+3. Enter a phone number starting with 0 (e.g., 0176820078).
+4. Click Sign Up.
+5. Observe that: Validation error appears (“Value must be greater than or equal to 1000000000”).
+6. Signup cannot be completed.","Phone number validation should allow numbers starting with 0,",Validation rejects phone numbers starting with 0.,Major,High,Re-test,Fixed ,https://prnt.sc/Rq468gKNCkOv,Lamiya QA,Done
+Forgot Password,Web_FP-01,Forgot Password Fails When Phone Number Entered Without Country Code,"During the Forgot Password process, if a user enters their phone number without the country code, the system does not recognize it. Instead of normalizing the input, it rejects the request and displays an error message: “Contact not found. Please try again.”","1. Navigate to the Forgot Password page.
+2. Enter a registered phone number without the country code.
+3. Click Send OTP.
+4. Observe that: The system fails to send OTP.",The system should accept phone numbers with or without the country code.,Phone numbers without country code are rejected.,Critical,High,Re-test,Fixed ,https://prnt.sc/deENKArlFzyy,Lamiya QA,Done
+,Web_FP-02,OTP Page Not Retained After Browser Reload,"During the Forgot Password process, when a user reaches the OTP verification page and reloads the browser, the session state is lost. Instead of retaining the OTP page, the system redirects back to the previous step (Send OTP page), forcing the user to request a new OTP again.","1. Navigate to the Forgot Password page.
+2. Enter a valid email/phone and request OTP.
+3. Arrive at the OTP verification page.
+4. Reload the browser.
+5. Observe that: The OTP page is not retained.
+6. User is redirected back to the Send OTP page.",The OTP verification page should persist after browser reload.,"OTP page is lost, and user is redirected back to the Send OTP step.",Minor,High,Re-test,Fixed ,https://prnt.sc/8VY2WKDJXo64,Lamiya QA,Done
+,Web_FP-03,Password Visibility Toggle Icon States are Reversed,"In the Forgot Reset password input field, the eye icon meant to toggle visibility does not reflect the correct state. For example, when the password is hidden, the icon incorrectly shows the “eye open” symbol, suggesting the password is visible. This inconsistency confuses users and disrupts expected behavior.","1. Navigate to the Forgot Password page.
+2. Enter a valid email/phone and request OTP.
+3. Locate the ""Reset Password"" modal.
+4. Observe that the eye icon next to the field is in the ""open"" state.
+5. Click the eye icon to make the password visible.
+6. Observe that the password text is revealed, but the icon changes to a ""closed"" or ""slashed"" state.",Proper icon should be shown,"Password Hidden: The icon is an ""open"" eye.
+Password Visible: The icon is a ""closed"" or ""slashed"" eye.",Low,Low,Re-test,Fixed ,https://prnt.sc/7Vuv6dEXSiOX,Lamiya QA,Done
+Landing Page,Web_HM-01,Landing page banner image not showing properly,"On the landing page, the banner image is not displaying properly. The image area appears broken or blank.","1. Open the landing page.
+2. Observe the banner/slider section.",Banner image should load and display properly on the landing page.,Banner image is missing or not displayed correctly.,Minor,High,Re-test,Fixed ,https://prnt.sc/s3n-VrVi1Wzk,Lamiya QA,Done
+,Web_LP-01,“Post Your Ad+” button text cuts off on scroll ,"On the landing page, the button initially displays “Post Your Ad+” correctly. However, when scrolling down, the text becomes partially hidden and only “Post Your” is visible. The remaining part (“Ad+”) gets cut off.","1. Go to the landing page
+2. Locate the “Post Your Ad+” button
+3. Scroll the page
+4. Observe the button text",The full text “Post Your Ad+” should remain visible during scrolling,Only “Post Your” is visible; “Ad+” is hidden,Major,Medium,Re-test,Fixed ,https://drive.google.com/file/d/1GAIfGL1HizaNebE8jRMWgYQShcELAY_l/view?usp=drive_link,Lamiya QA,Done
+,Web_LP-02,Incorrect default and available languages on website,"According to client requirements, the website should support multi-language (Spanish as default and English). However, the current implementation does not match the requirement.","1. Open the website
+2. Check the default language
+3. Open the language selection option","Default language should be Spanish
+
+Available languages should include Spanish and English only","Default language is set to English
+
+Language options show Chinese and Bangla, which are not part of the requirement",Major,High,Re-test,Fixed ,https://drive.google.com/file/d/1vpVSXcOx_oW9MjSlud4DaOjDGrHGHua4/view?usp=drive_link,Lamiya QA,Done
+,Web_LP-03,Incorrect icon displayed for light mode toggle,"The light mode toggle icon is incorrect on the website. Instead of showing a proper light (sun) icon, a settings icon is displayed beside the light toggle, which may confuse users.","1. Open the website
+2. Locate the light/dark mode toggle
+Observe the icon displayed",A proper light (sun) icon should be shown for light mode,A settings icon is shown instead of the correct light icon,Minor,Medium,Re-test,Fixed ,https://drive.google.com/file/d/1EsP-4SwBEtnwovBALbziE2fwknBP8_XH/view?usp=drive_link,Lamiya QA,Done
+,Web_LP-04,Feed Button hides when scrolling,"When I scroll the page, the Feed option disappears and is not visible.","1. Go to website
+2. Scroll down
+3. Check the Feed option",Feed option should stay visible,Feed option disappears when scrolling,Major,High,Re-test,Fixed ,https://drive.google.com/file/d/1yha5_sHTk6m0KrZmBrcoJoZQ9XG5oSkK/view?usp=drive_link,Lamiya QA,Done
+,Web_LP-05,Reels Button hides when scrolling,"On the page, the Reels option disappears when the user scrolls. This makes it difficult for users to access the Reels option after scrolling.","1. Go to the website cheeck heading where the Reels option is available.
+2. Scroll the page.
+3. Observe the Reels option.",The Reels option should remain visible and accessible while scrolling.,The Reels option hides when scrolling.,Major,High,Re-test,Fixed ,https://drive.google.com/file/d/1oaexjWvGFH_Xoo2yl7-GyT0T7GsFsjQE/view?usp=sharing,Lamiya QA,Done
+,Web_LP-06,Product filtering does not work on initial category click,"When a user clicks on a category from the Categories section for the first time, the product list does not get filtered accordingly. The filtering is not applied on the initial click, which creates confusion for users expecting to see category-specific products.","1. Go to the Categories section.
+2. Click on any category.
+3. Observe the product list.",Products related to the selected category should be displayed immediately after the initial click.,"On the initial click, product filtering does not work and relevant products are not shown.",Major,High,Re-test,Fixed ,https://drive.google.com/file/d/1Edgk4_LQIB4ODgRXVgvNQRjW1m4_NkDz/view?usp=drive_link,Lamiya QA,Done
+,Web_LP-07,Sub-category shows duplicate box when clicked,"When a user clicks on a sub-category, the same sub-category name appears twice (one normal and one small popup/box). This looks broken and confusing.","1. Go to the Categories section.
+2. Select any category.
+3. Click on a sub-category (e.g., “test 1”).
+4. Observe the selected sub-category UI.","Sub-category should show only once, clean and selected.",Sub-category shows twice (duplicate/extra box appears).,Major,High,Re-test,Fixed ,https://drive.google.com/file/d/1V9HSn0XC6e3UoL_qccx0FOdtxwZT4RYi/view?usp=drive_link,Lamiya QA,Done
+Most Popular,Web_MP-01,Most popular - Products Thumbnail isn't showing in the List View,,,,,Minor,High,Re-test,Fixed ,https://prnt.sc/qH3aI27uD--I,Lamiya QA,Done
+,Web_MP-02,Most popular - Inactive Product Ads Locations Displayed in Filter Section with Incorrect Count,"In the Filter section of the product ads page, inactive product ad locations are being displayed along with incorrect count numbers. This causes confusion for users since only active ads locations should be shown with accurate counts.","1. Navigate to the Products Ads page.
+2. Open the Filter section (Location filter).
+3. Observe that: Inactive product ad locations are listed.
+4. Count numbers shown are incorrect or misleading.",Only active product ads locations should be displayed in the filter list.,"Inactive product ads locations are shown.
+
+Count numbers are incorrect, not matching actual active ads.",Minor,High,Re-test,Fixed ,https://prnt.sc/qHO43DWOH80P,Lamiya QA,Done
+,Web_MP-03,Most popular - Inactive Product Ads Counted in Brand Filter,"In the Brand filter of the product ads page, inactive product ads are being included in the count numbers. This results in inflated or misleading counts for brands. Only active product ads should be considered when calculating and displaying brand counts.","1. Navigate to the Products Ads page.
+2. Open the Brand filter section.
+3. Select a brand with both active and inactive ads.
+4. Observe that: Count numbers include inactive ads.
+5. Filter results do not match the displayed count.","Brand filter count should reflect only active product ads.
+
+Inactive ads should be excluded from the count.",Inactive product ads are included in brand counts.,Minor,High,Re-test,Fixed ,https://prnt.sc/srFPnEDeSXFt,Lamiya QA,Done
+,Web_MP-04,Most popular - Inactive Product Ads Counted in Date Posted Filter,"In the Date Posted filter of the product ads page, inactive product ads are being included in the count numbers. This results in incorrect totals for time-based filters (e.g., “Within 2 Weeks,” “Within 1 Month”). Only active product ads should be considered when calculating and displaying counts.","1. Navigate to the Products Ads page.
+2. Open the Date Posted filter section.
+3. Select a time range (e.g., “Within 2 Weeks”).
+4. Observe that: Count numbers include inactive ads.
+5. Filter results do not match the displayed count.",Date Posted filter counts should reflect only active product ads.,"Inactive product ads are included in date-based counts.
+
+Count numbers are incorrect",Minor,High,Re-test,Fixed ,https://prnt.sc/iOTiNAP_abvs,Lamiya QA,Done
+,Web_MP-05,Most popular - Unexpected List View Section Displayed During Category Selection in Horizontal Scrolling Lists,"When selecting a category from the Horizontal Scrolling Lists, the system unexpectedly displays the List View section momentarily. This breaks the expected navigation flow and causes confusion for users who intend to browse only the selected category.","1. Navigate to the Products page.
+2. Use the Horizontal Scrolling Lists to select a category (e.g., Outdoor Gear, Sportswear).
+3. Observe that: The List View section appears unexpectedly during the selection.",No unexpected List View section should appear.,List View section is displayed unexpectedly during category selection.,Minor,Medium,Re-test,Fixed ,https://prnt.sc/FCMCIPG8nSKC,Lamiya QA,Done
+Profduct Details Page,web_PD-01,Seller contact and email should be protected,"Seller information such as contact number and email is currently visible. For privacy and security reasons, these details should be hidden.","1. Open any product
+2. Go to product details page
+3. Check information section like contact number and email",Seller contact number and email should be protected,Seller contact number and email are publicly visible,Major,High,Re-test,Fixed ,https://drive.google.com/file/d/1KCd93mi5pKb4ey39MyyfceTDD2O2jgKH/view?usp=drive_link,Lamiya QA,Done
+,web_PD-02,Seller profile icon is not clickable on product detail page,"On the product detail page, the seller profile is not clickable. Users cannot open or view the seller’s profile from the product details.","1. Go to any product detail page.
+2. Try to click on the seller profile icon/image.
+3. Observe the result.",Seller profile icon should be clickable and should open the seller’s profile page.,Seller profile  icon is not clickable.,Minor,Medium,Re-test,Fixed ,https://drive.google.com/file/d/1UNOxKd3lYiBGMERWpcC2x84vFDsl4NVU/view?usp=drive_link,Lamiya QA,Done
+,web_PD-03,Seller message button should be hidden on product detail page,"On the product detail page, the seller message button is visible, but it should be hidden based on the current requirements.","1. Go to any product detail page.
+2. Observe the seller section.
+3. Check the message button.",Seller message button should not be visible on the product detail page.,Seller message button is currently visible.,Major,High,Re-test,Fixed ,https://drive.google.com/file/d/18dd4vaLs-NqrMSg1Kj1CfWTSZ3_vzzx7/view?usp=drive_link,Lamiya QA,Done
+ seller profile,web_SP-01,Seller contact and email should be protected,"Seller information such as contact number and email is currently visible. For privacy and security reasons, these details should be hidden.","1. Open any product
+2. Go to seller profile 
+3. Check information section like contact number and email",Seller contact number and email should be protected,Seller contact number and email are publicly visible,Major,High,Re-test,Fixed ,https://drive.google.com/file/d/1KCd93mi5pKb4ey39MyyfceTDD2O2jgKH/view?usp=drive_link,Lamiya QA,Done
+,web_SP-02,Feed and Reels sections add in seller profile,"Sections like Live Ads, Feed, Reels, and Reviews should be displayed. However, only some sections are visible, and now please add Feed and Reels section.","1. Go to a seller profile
+2. Check the available sections","Please add sections ( Feed, Reels) ",Feed and Reels sections not visble,Major,High,Re-test,Fixed ,https://drive.google.com/file/d/1SGjnrXLob7g08-oFYyPFE4mqhAgyvmjp/view?usp=drive_link,Lamiya QA,Done
+,Web_SP-01,seller contact information not visible after message acceptance,"Even after the seller or buyer accepts the message/request, neither user can view each other’s contact information. Contact details should become visible after acceptance.","1. Buyer sends a message/request to seller.
+2. Seller accepts the message/request.
+3. Open the chat/conversation section.
+4. Check contact information visibility.","After acceptance, buyer and seller should be able to view each other’s contact information.",Contact information remains hidden even after message acceptance.,Major,High,Re-test,Fixed ,,Lamiya QA,Done
+,Web_SP-02,Review details field validation missing in Seller Profile,"In Seller Profile review form, when user submits the form without entering details, no validation error is shown and the review is not created.","1. Go to Seller Profile.
+2. Open Review form.
+3. Leave the Details field empty.
+4. Click Submit.",Details field should be required and show a validation error if left empty.,"No error message is shown, and review is not created.",Major,High,Re-test,Fixed ,https://drive.google.com/file/d/13Acuq89HHl0HVLSLwlsRrgL70ADF8c-R/view?usp=drive_link,Lamiya QA,Done
+,Web_SP-03,Seller email icon is static and not functional,"The seller email icon is visible, but it is static and does not perform any action when clicked.","1. Go to seller info page.
+2. Locate the seller email icon.
+3. Click on the icon.",Email icon should be clickable and perform the intended action.,Email icon is static and does not work.,Major,High,Re-test,Fixed ,https://prnt.sc/zrvWWd1pmNUk,Lamiya QA,Done
+Make offer,Web_MO-01,Error occurs when sending make offer message to seller,"When a user clicks Make Offer on a seller’s product and tries to send a message, the system shows an error instead of sending the offer message.","Open any seller product.
+Click on Make Offer.
+Write and send a message.
+Observe the response.",Offer message should be sent successfully to the seller.,System shows an error while sending the offer message.,Critical,High,Re-test,Fixed ,https://drive.google.com/file/d/1ehhrpcEvrhrqdpjgEGhCotdENeNQripS/view?usp=drive_link,Lamiya QA,Done
+Messages Chat,Web_M_01,Chat system should follow B2B model only for product-to-product communication,"The chat system should be designed specifically for product-to-product (B2B-style) communication. Currently, there is confusion as chat behavior may be interpreted like C2C barter communication. The system should strictly maintain B2B interaction logic and avoid C2C-style direct barter communication between users.","1. Go to product message section.
+2. nitiate a chat regarding a product.
+3. Observe the chat flow and interaction type.",Chat should follow a B2B-style product-to-product communication model only.,Chat flow does not clearly enforce B2B model and may behave like C2C barter communication.,Critical,High,Re-test,Fixed ,,Lamiya QA,Done
+,Web_M_02,Image Preview section not displayed properly,,,,,Low,Medium,Re-test,Fixed ,https://prnt.sc/vu22VxBiWtlK,Lamiya QA,Done
+,Web_M_03,Need to Improve Chat Interface,,,,,Minor,High,Re-test,Fixed ,https://prnt.sc/tIKOxnqR4bm8,Lamiya QA,Done
+,Web_M_04,New Message Count number no need to display in the user list,,,,,Low,Medium,Re-test,Fixed ,https://prnt.sc/FbKAZS7UQ2w3,Lamiya QA,Done
+,Web_M_05,New User Messages Not Displayed in User List Without Page Reload,"In the Message section, when a new user sends a message, it is not immediately displayed in the user list. The conversation only appears after a manual page reload, breaking the expected real-time messaging flow.","1. Navigate to the Message section.
+2. Have a new user send a message to the logged-in account.
+3. Observe the user list on the left sidebar.
+4. Notice that: The new user does not appear instantly.
+5. Only after a page reload does the user list update.",New user messages should appear instantly in the user list.,New user messages are not displayed until page reload.,Minor,High,Re-test,Fixed ,https://prnt.sc/LtkWgN6DgxTi,Lamiya QA,Done
+,Web_M_06,Message Badge Count Not Updating in Real-Time Without Page Reload,"In the Message section, the message badge count does not update automatically when new messages are received. The badge only refreshes after a manual page reload, breaking the expected real-time notification behavior.","1. Log in with a valid user account.
+2. Have another user send a message.
+3. Observe the message badge count in the navigation bar or sidebar.
+4. Notice that: Badge count does not update instantly.
+5. Only after a page reload does the count reflect the new message.",Message badge count should update in real-time when new messages arrive.,Badge count remains unchanged until page reload.,Minor,High,Re-test,Fixed ,,Lamiya QA,Done
+Post Ad,Web_PA-01,Footer should start from bottom in Post Ad form,"In the Post Ad form, when the user moves from Product Information to Extra Information by clicking the Next button, the page shows the footer section instead of properly displaying the Extra Information section.","1. Go to the Post Ad form.
+2. Fill in or open the Product Information section.
+3. Click the Next button.
+4. Observe the page position.","After clicking Next, the Extra Information section should be displayed properly.","After clicking Next, the Extra Information section should be displayed  footer section ",Major,High,Re-test,Fixed ,https://drive.google.com/file/d/11krODAqnpV5AX4HlXayCDWoh7nA-ZzYn/view?usp=drive_link,Lamiya QA,Done
+,Web_PA-02,Negative warranty value accepted in Post Ad,"In the Post Ad form, the warranty field accepts negative values, which is invalid and can lead to incorrect data entry.","1. login as user 
+2. Click Post Ad+
+3. Enter a negative value (e.g., -5) in the warranty field
+4. Submit the form",The system should not accept negative values and should show a validation message like “Warranty cannot be negative”,Negative values are accepted without any validation error,Major,High,Re-test,Fixed ,https://drive.google.com/file/d/1J7qG8SVSsFWuGwMXQ53c4CDccfDFgZ_w/view?usp=drive_link,Lamiya QA,Done
+,Web_PA-03,"Email and phone number,address should be hidden in Post Ad form and public ads","According to requirements, email and phone number should not be visible. However, in the Post Ad form and in public ads, these details are currently visible.","1. Go to Post Ad page
+2. Check email and phone number fields
+3. Publish an ad
+4. View the ad publicly","Email and phone number should be hidden in the Post Ad form
+
+Email and phone number should not be visible in public ads","Email and phone number are visible in the form
+
+Email and phone number are also visible in public ads",Major,High,Re-test,Fixed ,"https://drive.google.com/file/d/11ZlDFHwQwx02XMZfsjroGOA_mUVXFbM5/view?usp=drive_link
+
+https://drive.google.com/file/d/1DMZi9xlGQ3ns_K_SgJf19begq2fVRyBy/view?usp=drive_link",Lamiya QA,Done
+,Web_PA-04,Message Interface Not Opening After Sending Message in Ads,"In the Ads section, when one user sends a message to another, the message is successfully delivered (confirmation banner appears). However, the message interface does not open instantly.","1. Navigate to the Ads section.
+2. Select an ad and send a message to another user.
+3. Observe that: Message is sent successfully (confirmation shown).
+4. Message interface does not open automatically.","After sending a message directly from Ads, the message interface should open instantly.",Message interface does not open automatically.,Minor,High,Re-test,Fixed ,https://prnt.sc/kxxhxaJ681eO,Lamiya QA,Done
+,Web_PA-05,Product Thumbnail Image Not Retained After Canceling File Picker Dialog,"In the Post Ad → Product Image step, when a user selects an image for the Product Thumbnail field and then cancels the file picker dialog, the previously chosen image is not retained. The thumbnail field becomes empty instead of keeping the last selected image.","1. Navigate to the Post Ad page.
+2. Go to the Product Image step.
+3. Select an image for the Product Thumbnail field.
+4. Reopen the file picker dialog and cancel it without selecting a new file.
+5. Observe that: The previously selected image is lost.
+6. Thumbnail field is empty.","If the file picker dialog is canceled, the previously selected image should remain in the Product Thumbnail field.","Canceling the file picker dialog clears the thumbnail field.
+
+Previously selected image is not retained.",Minor,Medium,Re-test,Fixed ,https://prnt.sc/VLcSyfgrQNZh,Lamiya QA,Done
+,Web_PA-06,“Browse Files” Button Not Working During Product Ads Editing,"In the Product Ads Editing page, the “Browse files” button under the Product Image upload section does not respond when clicked. This prevents users from selecting or replacing images during ad editing.","1. Navigate to the My Ads → Edit Post page.
+2. Go to the Product Image step.
+3. Click the “Browse files” button in either the Product Thumbnail or Product Additional Images field.
+4. Observe that: No file picker dialog opens.",Clicking the “Browse files” button should open the operating system’s file picker dialog.,Button does not trigger the file picker dialog.,Major,High,Re-test,Fixed ,https://prnt.sc/YINRCqLw1XSl,Lamiya QA,Done
+,Web_PA-07,Step-by-Step Creation Progress Not Displayed in Product Ads Editing,"In the Product Ads Editing workflow, the step-by-step progress bar does not highlight or indicate completion of previous steps. Even after completing earlier steps (Product Information, Extra Information), the progress bar remains inactive, breaking the expected guided workflow.","1. Navigate to the My Ads → Edit Post page.
+2. Complete the Product Information step.
+3. Complete the Extra Information step.
+4. Proceed to the Product Image step.
+5. Observe that: Progress bar does not highlight completed steps.
+6. No visual indication of step completion is shown.",Progress bar should highlight each step once completed.,"Progress bar remains inactive.
+
+Completed steps are not highlighted.
+
+No indication of workflow progress is shown.",Low,Medium,Re-test,Fixed ,https://prnt.sc/03m-BOgcf9DH,Lamiya QA,Done
+,Web_PA-08,Drag & Drop Not Working in Product Additional Images Section,"In the Post Ad → Product Image step and during Product Ads Editing, the Drag & Drop functionality in the Product Additional Images section does not work. Users are unable to drag files into the upload area, breaking expected behavior.","1. Navigate to the Post Ad page or Edit Post page.
+2. Go to the Product Image step.
+3. Attempt to drag and drop an image file into the Product Additional Images upload box.
+4. Observe that: Drag & Drop does not trigger file upload.
+5. No image is added to the section.",Dragging and dropping files into the Product Additional Images section should upload them instantly.,Drag & Drop does not work.,Minor,Medium,Re-test,Fixed ,https://prnt.sc/Zwaf6nZMb7po,Lamiya QA,Done
+Feed,web_FF_01,Edit Option Missing in Own Feed Post Details Page,"In the Feed post details page, when viewing a post authored by the logged-in user, the Edit option is missing from the top-right corner. This prevents users from editing their own posts directly from the details view.","1. Log in As a user.
+2. Create Post in the ""Feed""
+2. Navigate to the Feed section.
+3. Open the details page of a post.
+4. Observe that: No Edit option is available in the top-right corner.",The Edit option should be visible on the post details page,Edit option is missing.,Major,High,Re-test,Fixed ,https://prnt.sc/Ww_Zm_F0qiAU,Lamiya QA,Done
+,web_FF_02,Commenter Image Not Displayed Properly in Feed Details,"On the Feed Details page, the profile images (avatars) of users who have posted comments are not rendered correctly. The images are cut off, clipped, or displayed outside their intended container boundaries.","1. Log in as a user
+2. Create Post in the ""Feed""
+3. Navigate to the Feed Details page.
+3. Observe the comment section.
+4. Notice that: Commenter image is not displayed properly.",The commenter's profile image should be fully visible,"The profile image is cut off, making it appear incomplete",Low,Medium,Re-test,Fixed ,https://prnt.sc/YUxLAZXyRePd,Lamiya QA,Done
+,web_FF_03,Current Page Not Retained After Guest Login/Sign-Up,"In the Feed list page or Feed details page, when a guest user tries to like a post, the login modal correctly appears. However, after the user logs in or signs up, the system redirects them to the Home page instead of retaining the current feed page they were interacting with.","1. Navigate to the Feed list page or Feed details page as a guest user.
+2. Attempt to like a post.
+3. Login modal appears.
+4. Enter valid credentials and log in (or sign up).
+5. Observe that: User is redirected to the Home page.
+6. The original feed page is not retained.","After login or sign-up, the user should be redirected back to the same feed page they were on.","User is redirected to the Home page.
+
+Current feed page context is lost.",Minor,High,Re-test,Fixed ,https://prnt.sc/wh9av-96-5TV,Lamiya QA,Done
+,web_FF_04,Blank Space Shown in Feed Post When No Image Exists,"In the Feed list page or Feed details page, if a post does not contain an image, the system still reserves space for it. This results in a blank or empty area being displayed in the post section, which disrupts the layout and looks incomplete.","1. Navigate to the Feed list page or open a Feed details page.
+2. Create or view a post without attaching an image.
+3. Observe that: A blank/empty space is shown where the image would normally appear.","If a post has no image, the layout should adjust automatically.",Blank/empty space is shown in the post section.,Minor,Medium,Re-test,Fixed ,https://prnt.sc/DMRjeiYnR7Ot,Lamiya QA,Done
+,web_FF_05,"Comment Timestamp Shows ""0 seconds ago"" Instead of ""Just now""","In the Feed Details page, when a user posts a new comment, the timestamp is displayed as “0 seconds ago” instead of the more user-friendly “Just Now.” This creates a technical-looking message that doesn’t align with standard social platform conventions.","1. Navigate to the Feed Details page.
+2. Add a new comment under any post.
+3. Observe the timestamp shown beside the comment.
+4. Notice that: Timestamp displays “0 seconds ago.”","For instant comments, the timestamp should display “Just Now.”",Timestamp shows “0 seconds ago.”,Low,Low,Re-test,Fixed ,https://prnt.sc/-8_S0dCd83g9,Lamiya QA,Done
+,web_FF_06,Link Comments Not Displayed in Clickable Link Format,"In the Feed Details page, when a user posts a comment containing a link (e.g., https://example.com), the system currently displays the entire text string as plain text. The link is not formatted as a clickable hyperlink, reducing usability and breaking expected behavior for web-based comments.","1. Navigate to the Feed Details page.
+2. Add a comment containing a valid URL (e.g., https://example.com).
+3. Post the comment.
+4. Observe that: The link is shown as plain text.
+5. It is not clickable or styled as a hyperlink.",Links in comments should be automatically formatted as clickable hyperlinks.,Links are displayed as plain text.,Low,Medium,Re-test,Fixed ,https://prnt.sc/TNZ9RBjUP80D,Lamiya QA,Done
+,web_FF_07,No Validation Message for Unsupported File Types When Creating Feed Post,"In the Create Post modal, when a user attempts to upload an unsupported file type or image format, no validation message is displayed. Instead, upon clicking the Create Post button, the modal closes abruptly without informing the user of the error.","1. Navigate to the Feed page.
+2. Open the Create Post modal.
+3. Attempt to upload an unsupported file type (e.g., non-image file or unsupported format).
+4. Click the Create Post button.
+5. Observe that: Modal closes.
+6. No validation message is shown.",Validation message should appear inside the Create Post modal without closing.,"Modal closes immediately after clicking Create Post.
+
+No validation message is displayed.",Minor,High,Re-test,Fixed ,https://prnt.sc/VOXFUXQtCnyc,Lamiya QA,Done
+,web_FF_08,Post Timestamp Design Breaks in Created Posts List,"In the Forum Posts → Created Posts list, when a user has a long username, the timestamp design breaks. The timestamp text overlaps or misaligns due to insufficient spacing, making the layout look inconsistent.","1. Log in with a user account that has a long username.
+2. Navigate to the Forum Posts → Created Posts list.
+3. Create or view posts under this account.
+4. Observe that: Timestamp alignment/design breaks",Timestamp should remain properly aligned regardless of username length.,Timestamp design breaks when username length is long.,Low,Medium,Re-test,Fixed ,https://prnt.sc/p-jZqMGgA2wg,Lamiya QA,Done
+,web_FF_09,Post Description Formatting Lost After Creation,"In the Feed post creation workflow, when a user formats text lines (e.g., spacing, alignment, line breaks, links) in the Create Post modal, the formatting is not retained after the post is created. The description content appears misaligned or collapsed into plain text, breaking the intended layout.","1. Navigate to the Feed page.
+2. Open the Create Post modal.
+3. Enter formatted text in the description (line breaks, alignment, spacing, links).
+4. Click Create Post.
+5. Observe that: Formatting is lost.
+6. Post description displays as unformatted plain text.","Line breaks, spacing, and alignment should be same after creation",Formatting isn't correct,Minor,Medium,Re-test,Fixed ,https://prnt.sc/DQ_u15JpPRLx,Lamiya QA,Done
+,web_FF_10,Post List View Section Unexpectedly Displayed During Page Reload,"In the Forum Posts page, when the page reloads, the Post List view section is unexpectedly displayed  for a moment even if the user is not navigating to it. By default, the system incorrectly highlights the Menu new option ","1. Navigate to the Forum Posts page.
+2. Menu list view selected by default
+3. Perform any action that triggers a page reload (e.g., saving, refreshing).
+4. Observe that: The Post List view section appears unexpectedly.",The page should load smoothly without any flashing,Post List view section is displayed momentarily during reload.,Minor,Medium,Re-test,Fixed ,https://prnt.sc/N9tViZldYXxQ,Lamiya QA,Done
+,web_FF_11,Feed Option Not Highlighted in Navigation Bar on Post Details Page,"When navigating to a Post Details page from the feed, the Feed option in the navigation bar is not highlighted or marked as active. This breaks consistency in navigation and makes it unclear which section the user is currently viewing.","1. Navigate to the Feed list page.
+2. Open any post to view its Post Details page.
+3. Observe the navigation bar.
+4. Notice that: The Feed option is not highlighted/active.",The Feed option in the navigation bar should remain highlighted/active when viewing a post from the feed.,Feed option is not highlighted in the navigation bar.,Low,Medium,Re-test,Fixed ,https://prnt.sc/rGMu5_if3Xoe,Lamiya QA,Done
+,web_FF_12,Incorrect comment Count,"In the feed posts, the comment count displayed is incorrect. The number of comments shown does not match the actual number of comments on the post.","1. Go to the feed section.
+2. Open any post.
+3. Add or check comments on the post.
+4. Compare the displayed comment count with actual comments.",Comment count should accurately reflect the total number of comments on the post.,Displayed comment count is incorrect and does not match the actual number of comments.,Major,High,Re-test,Fixed ,https://drive.google.com/file/d/1KmiIXX32eAfMA3awxQnFQsGoF579qiG1/view?usp=drive_link,Lamiya QA,Done
+,web_FF_13,"""Browse files"" button not working in forum post edit","In the Forum Post section, when editing a post, the “Browse Files” button is not functioning. Users cannot select or upload files while editing an existing post.","1. Go to Forum section.
+2. Open any post.
+3. Click on Edit Post.
+4. Click on the “Browse Files” button.
+5. Observe the behavior.",Clicking “Browse Files” should open the file selector and allow users to upload files.,“Browse Files” button does not respond or open the file selector.,Major,High,Re-test,Fixed ,https://drive.google.com/file/d/1ZyyEoBgzSh8FnKW1OwJx-Fw5BG4QDnzi/view?usp=drive_link,Lamiya QA,Done
+,web_FF_14,Text content mismatch between create post and edit post,"In the post form, the text content shown during post creation and the text content shown while editing the same post do not match. This creates inconsistency and may lead to confusion or data issues.","1. Go to Create Post form.
+2. Enter text content and submit the post.
+3. Open the created post and click Edit.
+4. Compare the text content.",Text content should remain the same in both create and edit post forms,Text content differs between create post and edit post.,Major,High,Re-test,Fixed ,https://drive.google.com/file/d/1R7jGSxVPtEoLLHOKDK_Ie3wRFragq8SP/view?usp=drive_link,Lamiya QA,Done
+,web_FF_15,Text formatting does not stay after posting feed post,"In Feed Post, when user adds formatted text and publishes the post, the formatting does not remain the same after posting.","Go to Feed Post create form.
+Write text with formatting.
+Submit/post it.
+Check the published post text.",Text formatting should remain the same after posting.,Text formatting  removed after the post is published.,Major,High,Re-test,Fixed ,https://drive.google.com/file/d/1xjM_1E0c-jHLzuQBbeoQUYhblBRvUUM7/view?usp=drive_link,Lamiya QA,Done
+,web_FF_16,Image preview size is incorrect in edit post,"Image preview is not displayed in the correct size. The preview appears either stretched, cropped, or misaligned, which affects the user experience.","1. Go to feed section
+2. Click any edit post where image upload/preview is available.
+3. Upload or select an image.
+4. Observe the preview.",Image preview should display in proper size and proportion without distortion.,Image preview size is incorrect and does not maintain proper dimensions.,Major,High,Re-test,Fixed ,https://drive.google.com/file/d/1Hj_6YFMNg3sYhVzW2WZJKvRhec7cz_0A/view?usp=drive_link,Lamiya QA,Done
+,web_FF_17,Image drag & drop not working in create feed post,"In the Create Feed Post section, the drag and drop functionality for uploading images is not working. Users are unable to upload images using drag and drop.","1. Go to Create Feed Post.
+2. Try to drag and drop an image into the upload area.
+3. Observe the result.",Images should be uploaded successfully using drag and drop.,Drag and drop does not work and images are not uploaded.,Major,High,Re-test,Fixed ,https://drive.google.com/file/d/1o9bSfaZECdCmnV81G-t3DRwfPXSYJ8Wq/view?usp=drive_link,Lamiya QA,Done
+,Web_F_04,HTML tags showing in Feed Post content,"In Feed Posts, HTML tags are displayed directly in the post content instead of rendering properly formatted text. This makes the post look broken and unreadable.","Create or edit a Feed Post with formatted text.
+Publish the post.
+View the post content.",Formatted text should display properly,"HTML tags (e.g., <p>, <br>, <strong>) are visible in the post content.",,,Re-test,Fixed ,"https://prnt.sc/tPxd1_jJ9mKb
+
+https://prnt.sc/2lK5DxvpHC4i
+
+https://prnt.sc/5zYKY5zjaMwW",Lamiya QA,Done
+,Web_FP-01,Forum post text formatting cannot be removed after edit,"if table content text is edited and saved with formatting, the formatting cannot be removed later from the Edit Post section.","1. Go to Forum Post section.
+2. Open or create a post.
+3. Apply text formatting (especially inside table content).
+4. Save the post.
+5. Check the page layout.
+6. Go back to Edit Post and try to remove the formatting.",Text formatting should work properly and formatting should be editable/removable later.,formatted text cannot be removed from Edit Post.,Minor,High,Re-test,Fixed ,https://drive.google.com/file/d/1lXN8fvKjc6IL2GOgza5CLrle_h-zEfCj/view?usp=drive_link,Lamiya QA,Done
+,Web_FP-01,Edit Forum post image upload limit does not match actual behavior,"In Forum Post Update, the image upload section shows “Max 10 Images,” but users can select/upload only 1 image. This creates confusion because the displayed limit does not match the actual functionality.","1. Go to Forum Post Update page.
+2. Check the image upload section.
+3. Try to upload multiple images",Remve 10 max image txt,Only 1 image can be selected/uploaded even though the limit says 10 images.,Minor,High,Re-test,Fixed ,https://prnt.sc/2vv2qfs6QuI_,Lamiya QA,Done
+,Web_F_03,Full page layout breaks after editing forum post,"In the Forum Post section, after editing a post, the full page layout breaks or becomes disorganized. The UI does not render properly after the update.","Go to Forum Post section.
+Open any post.
+Click Edit Post.
+Update and save the post.
+Observe the page layout.",Page layout should remain normal and properly structured after editing the post.,Full page layout breaks after editing the post.,Minor,High,Re-test,Fixed ,https://drive.google.com/file/d/1fKI-Tr_KUJZGn5z9EBsOibai_mdCFgfk/view?usp=drive_link,Lamiya QA,Done
+Forum Reels,web_RL_01,Drag and drop video redirects to new tab in create reels,"In Forum Reels, when user tries to drag and drop a video while creating a reel, the video opens in a new browser tab instead of being uploaded. This breaks the upload functionality.","Go to Forum Reels.
+Click on Create Reels.
+Drag and drop a video file into the upload area.
+Observe the behavior.",Video should be uploaded successfully via drag and drop.,Video opens in a new tab instead of uploading.,Major,High,Re-test,Fixed ,https://drive.google.com/file/d/1cWGNRV_HKipPkWbIQB_8SKmhTFg4e0KO/view?usp=drive_link,Lamiya QA,Done
+,web_RL_02,Share and save buttons not working,"In the app, the Share and Save buttons are not functioning. When users click these buttons, no action is triggered.","Go to Forum Reels
+visit any reel.
+Click on Share button.
+Click on Save button.
+Observe the result.","Share button should open sharing options, and Save button should save the item successfully.",No action occurs when clicking Share or Save buttons.,Critical,High,Re-test,Fixed ,https://drive.google.com/file/d/1JgmZXHbsPnuvM9vdZiAXuDZArFTrVPhn/view?usp=drive_link,Lamiya QA,Done
+,web_RL_03,Draft reels are showing as broken in Forum Reels,"When user creates a reel and clicks Draft Post without publishing it, the draft reel shows incorrectly. The reel cannot be played, time is not shown properly, and author image/name is not visible.","Go to Forum Reels.
+Click Create Reel.
+Add reel information/video.
+Click Draft Post.
+Check the draft reel preview.","Draft reel should show properly with video preview, duration/time, and author information.","Draft reel shows broken preview, time is missing, and author information is not visible.",Major,High,Re-test,Fixed ,https://drive.google.com/file/d/1QARaJuH7rec5sPG6Pl0-EdBQc3BmDH8-/view?usp=drive_link,Lamiya QA,Done
+,web_RL_04,Reel video is not opening when clicked,"In the Reels section, when user clicks on a reel video, it does not open or go to the reel details/view page.","Go to Reels section.
+Click on any reel video.
+Observe the result.",Clicked reel should open properly in details/view page.,Nothing happens when clicking the reel video.,Major,High,Re-test,Fixed ,https://drive.google.com/file/d/1oN_3EjOUsDDmtw5SISDM9eENaWIK0wo5/view?usp=drive_link,Lamiya QA,Done
+Contact,web_C_01,Social Media Icon isn't visible,,,,,Low,Medium,Re-test,Fixed ,https://prnt.sc/NHSy1qEzvjQU,Lamiya QA,Done
+User Profile,Web_PF-01,Phone number length validation issue in sign-up,"On the my profile page, short phone numbers are accepted, and when a long phone number is entered, the page redirects back to the sign-up page instead of showing an error.","1. Go to login as user
+2. Click my profile 
+3. Enter a short phone number and submit
+4. Enter a very long phone number and submit",System should validate phone number length and show proper error messages,"Short numbers are accepted
+Long numbers redirect back to sign-up page without proper error message",Major,High,Re-test,Fixed ,https://drive.google.com/file/d/1rcQfRSV-bdaro-C5bDqyO4QnpXrVt8TC/view?usp=drive_link,Lamiya QA,Done
+,Web_PF-02,Server error occurs when invalid phone number is submitted,"When entering a phone number with +880 that does not start with 1, the system shows a server error instead of a validation message.","1. Go to login as user
+2. Click my profile 
+3. Enter a number like +880757575
+4. Click update",System should show a validation message like “Invalid phone number”,Internal Server Error is shown instead of validation message,Critical,High,Re-test,Fixed ,https://drive.google.com/file/d/18_oLDgv91neXbAM4_s8G5D9UIbFUyMsz/view?usp=drive_link,Lamiya QA,Done
+,Web_PF-03,Name Length Validation on Profile Page Incorrectly Triggers Sign Up Modal,"When editing the Name field in the My Profile page and entering a long name, clicking the Save Profile button triggers a validation error. However, instead of showing the error message under the Name field in the Profile page, the system incorrectly opens the Sign-Up modal and displays the validation message there.","1. Log in and navigate to the My Profile page.
+2. Edit the Name field with a long name exceeding the allowed length.
+3. Click Save Profile.
+4. Observe that: Validation error is triggered.
+5. Error message is shown in the Sign Up modal instead of the Profile page.",Validation message should appear directly under the Name field in the Profile page.,"Validation error is displayed in the Sign-Up modal.
+
+Profile page does not show the error message in the correct location.",Major,High,Re-test,Fixed ,https://prnt.sc/Dl5x9CUW73CA,Lamiya QA,Done
+,Web_PF-04,Email Address Validation Message Incorrectly Displayed in Sign-Up Modal Instead of Profile Page,"When editing the Email Address field in the My Profile page and entering an invalid or long email format, clicking the Save Profile button triggers a validation error. However, instead of showing the error message under the Email field in the Profile page, the system incorrectly opens the Sign-Up modal and displays the validation message there.","1. Log in and navigate to the My Profile page.
+2. Edit the Email Address field with an invalid or long format.
+3. Click Save Profile.
+4. Observe that: Validation error is triggered.
+5. Error message is shown in the Sign Up modal instead of the Profile page.",Validation message should appear directly under the Email Address field in the Profile page.,"Validation error is displayed in the Sign-Up modal.
+
+Profile page does not show the error message in the correct location.",Major,High,Re-test,Fixed ,https://prnt.sc/XjZQtJwoiFqj,Lamiya QA,Done
+,Web_PF-05,Location Marker Not Displayed on Map After Address Input,"In the My Profile section, when a user enters an address in the Address field and clicks Save Profile, the map is updated but the location marker indicator does not appear. This prevents users from visually confirming that their address has been correctly mapped.","1. Log in and navigate to the My Profile page.
+2. Enter a valid address in the Address field.
+3. Click Save Profile.
+4. Observe that: Location marker is missing.","After saving the profile, the map should display a location marker at the entered address.",Map shows the area but no marker is displayed.,Minor,Medium,Re-test,Fixed ,https://prnt.sc/W5tKgd3osEEf,Lamiya QA,Done
+,Web_MP-06,An Error showing for some amount,,,,,Critical,High,New,,https://prnt.sc/wuxtjpYzsRN3,Lamiya QA,Done
+My Ads ,Web_Ad_01,Need to add Pagination in the Ads list page.,,,,,Minor,Medium,Re-test,Fixed ,https://prnt.sc/fLyavmEZ6Emm,Lamiya QA,Done
+,Web_Ad_02,Error Page Displayed When Viewing Product Details in My Ads Page,"In the My Ads page (Profile section), when a user clicks on a product to view its details, the system throws an error page instead of opening the product details. The error trace indicates a missing or undefined route (product.edit), causing a 500 server error.","1. Log in with a valid user account.
+2. Navigate to the My Ads page in the profile.
+3. Click on any product ad to view its details.
+4. Observe that: An error page is displayed.",Clicking on a product ad should open the Product Details page.,Error page is shown instead of product details.,Critical,High,Re-test,Fixed ,https://prnt.sc/w7c87KUFFWwE,Lamiya QA,Done
+,web_MA_01,Remove Price fields & ADD file upload section in Sold form ,"In My Ads, when selecting the Sold action from the 3-dot menu, the form shows a price field which is not required. Instead, there should be an option to upload a file (e.g., proof or related document).","Go to My Ads section.
+Click on 3-dot action menu of any post.
+Select Sold option.
+Observe the form fields.","Price field should be removed, and an upload file option should be available.","Price field is shown, and no file upload option is available.",Major,High,Re-test,Fixed ,https://drive.google.com/file/d/18_oLDgv91neXbAM4_s8G5D9UIbFUyMsz/view?usp=drive_link,Lamiya QA,Done
+,web_MA_02,On Auto pay Button is not functional,,,,,Critical,High,Re-test,Fixed ,https://drive.google.com/file/d/1RCxacGLBCa3gfjDqDgBTbAcD7qFg6lvg/view?usp=drive_link,Lamiya QA,Done
+,web_MA-01,Unable to pay for Ads Promote using wallet balance,"Users cannot complete Ads Promote payment using their wallet balance. Even when sufficient balance is available in the wallet, the payment does not process.","1. Add balance to wallet.
+2. Go to Ads Promote section.
+3. Select a promotion plan.
+4. Choose wallet balance as payment method.
+5. Try to complete the payment.",Ads Promote payment should be completed successfully using wallet balance.,Payment using wallet balance does not work.,Critical,High,Re-test,Fixed ,https://prnt.sc/PiFbqZk78mcz,Lamiya QA,Done
+,web_MA-02,Tax and total amount show as 0 on checkout page,"On the checkout page, the Tax and Total Amount are showing as 0, even though payment details should be calculated properly.","1.Go to My Ads 
+2. Click Promote Ads
+3. Go to Checkout page.
+4. Select any plan for payment.
+5. Observe Tax and Total Amount.",Tax and Total Amount should calculate and display correctly.,Tax and Total Amount show as 0.,Critical,High,Re-test,Fixed ,https://prnt.sc/Iixu1SWh2LQR,Lamiya QA,Done
+,web_MA-03,Price should be hidden for sold out products,"For sold out products, the price should not be displayed. Users should only see that the product is sold out.","1. Go to my Ads 
+2. Click sold out.
+3. View the product details.",Price should be hidden for sold out products.,Price is still visible on sold out products.,Minor,High,Re-test,Fixed ,https://prnt.sc/G1ZdE0CbJB2r,Lamiya QA,Done
+Checkout ,Web_Chec-01,Dollar ($) sign missing from price section,"The dollar ($) sign is not displayed in the price/payment amount section, making the currency unclear to users.","Go to checkout page
+Observe the displayed amount.",Price amount should display with the dollar ($) sign.,Amount is shown without the dollar ($) sign.,Major,High,Re-test,Fixed ,https://prnt.sc/ZEGEgsh5tswY,Lamiya QA,Done
+,Web_Chec-02,Cash App Pay payment method not working,The Cash App Pay payment method is not functioning properly. Users are unable to complete payments using this payment option.,"Go to Checkout page.
+Select Cash App Pay as payment method.
+Try to complete the payment.
+Observe the result.",Payment should be processed successfully using Cash App Pay.,Cash App Pay payment method does not work or payment cannot be completed.,Critical,High,Re-test,Fixed ,https://prnt.sc/qtbLgKcSWgMe,Lamiya QA,Done
+Footer,Web_F_01,"Login, Registration Option Still Visible in Footer After User Logs In","In the Footer section, the Login, Registration option remains visible even after the user has successfully logged in. This creates confusion and breaks consistency in the navigation flow, as login-related options should not be shown to authenticated users.","1. Log in with a valid user account.
+2. Scroll down to the Footer section.
+3. Observe that: The Login, Registration option is still displayed.
+4. It does not update based on the user’s authentication state.","Once a user is logged in, the Login, Registration option should be hidden.","Login, Registration option remains visible even after login.",Low,Medium,Re-test,Fixed ,https://prnt.sc/dljQNPuyTzTH,Lamiya QA,Done
+,Web_F_02,"Some Footer Links Not Working (Subscription, FAQ, Stay Safe)","In the Footer section, certain links such as Subscription, FAQ, and Stay Safe are not functioning when clicked. These links fail to redirect or open the intended pages, leaving users unable to access important information.","1. Log in or access the platform homepage.
+2. Scroll down to the Footer section.
+3. Click on the links Subscription, FAQ, Stay Safe.
+4. Observe that: Links do not redirect to any page.
+5. No action occurs after clicking.",Each footer link should redirect to its respective page.,Links are non-functional.,Minor,High,Re-test,Fixed ,https://drive.google.com/file/d/1h6iTznLQLroLnVelng_SklE8libap20B/view?usp=drive_link,Lamiya QA,Done
